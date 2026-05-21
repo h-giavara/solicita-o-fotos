@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seletor de Fotos do Veículo</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --success: #2ecc71;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --warning: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            margin: 0;
+            color: var(--text);
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 440px;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        .select-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 15px 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background-color: #fff;
+        }
+
+        /* Estilização dos Grupos e Opções */
+        optgroup[label="📸 Fotos Externas"] { background-color: #e8f4fd; color: #2980b9; }
+        optgroup[label="🚗 Grupo Interno"] { background-color: #eafaf1; color: #27ae60; }
+        optgroup[label="⚙️ Compartimento do Motor"] { background-color: #fcf3cf; color: #b7950b; }
+        optgroup[label="🔍 Identificação do Veículo"] { background-color: #fdf2e9; color: #d35400; }
+        optgroup[label="📄 Documentação"] { background-color: #f5eef8; color: #8e44ad; }
+        optgroup[label="🤝 Ajuda ao Cliente"] { background-color: #f9ebea; color: #c0392b; }
+        
+        option {
+            background-color: #ffffff;
+            color: #333333;
+            padding: 10px;
+        }
+
+        /* Cores dinâmicas para o Select após a escolha */
+        select.default { border-color: #cbd5e1; background-color: #ffffff; color: #64748b; }
+        select.grupo-externo { border-color: #3498db; background-color: #e8f4fd; color: #2980b9; }
+        select.grupo-interno { border-color: #2ecc71; background-color: #eafaf1; color: #27ae60; }
+        select.grupo-motor { border-color: #f1c40f; background-color: #fcf3cf; color: #9a7d0a; }
+        select.grupo-identificacao { border-color: #e67e22; background-color: #fdf2e9; color: #d35400; }
+        select.grupo-documento { border-color: #9b59b6; background-color: #f5eef8; color: #8e44ad; }
+        select.grupo-ajuda { border-color: #e74c3c; background-color: #f9ebea; color: #922b21; }
+
+        .btn-copiar {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(74, 144, 226, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-copiar:hover {
+            background-color: #357abd;
+            transform: scale(1.02);
+        }
+
+        .btn-copiar:active {
+            transform: scale(0.98);
+        }
+
+        .btn-copiar.sucesso {
+            background-color: var(--success) !important;
+            box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-copiar.erro {
+            background-color: var(--warning) !important;
+            box-shadow: 0 4px 6px rgba(231, 76, 60, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Solicitação de Fotos</h2>
+    
+    <div class="select-wrapper">
+        <select id="fotos" class="default" onchange="atualizarInterface()">
+            <option value="" disabled selected>--- Escolha a foto para copiar ---</option>
+            
+            <optgroup label="📸 Fotos Externas">
+                <option value="Por favor, solicitar foto diagonal com vidro fechado lado motorista" data-classe="grupo-externo">Diagonal com vidro fechado (Motorista)</option>
+                <option value="Por favor, solicitar foto diagonal com vidro fechado lado passageiro" data-classe="grupo-externo">Diagonal com vidro fechado (Passageiro)</option>
+                <option value="Por favor, solicitar foto diagonal mostrando a placa lado motorista" data-classe="grupo-externo">Diagonal com placa (Motorista)</option>
+                <option value="Por favor, solicitar foto diagonal mostrando placa lado passageiro" data-classe="grupo-externo">Diagonal com placa (Passageiro)</option>
+                <option value="Por favor, solicitar foto dianteira" data-classe="grupo-externo">Foto Dianteira</option>
+                <option value="Por favor, solicitar foto traseira" data-classe="grupo-externo">Foto Traseira</option>
+            </optgroup>
+
+            <optgroup label="🚗 Grupo Interno">
+                <option value="Por favor, solicitar foto hodometro mostrando painel completo com motor ligado" data-classe="grupo-interno">Hodômetro (Painel + Motor Ligado)</option>
+            </optgroup>
+
+            <optgroup label="⚙️ Compartimento do Motor">
+                <option value="Por favor, solicitar foto compartimento motor mostrando placa e presilhas de fixação do farol" data-classe="grupo-motor">Motor (Placa e Presilhas)</option>
+            </optgroup>
+
+            <optgroup label="🔍 Identificação do Veículo">
+                <option value="Por favor, solicitar foto do chassis gravado em peça" data-classe="grupo-identificacao">Chassis gravado em peça</option>
+            </optgroup>
+
+            <optgroup label="📄 Documentação">
+                <option value="Por favor, solicitar foto CRLV" data-classe="grupo-documento">Foto CRLV</option>
+            </optgroup>
+
+            <optgroup label="🤝 Ajuda ao Cliente">
+                <option value="cliente precisa de ajuda na coleta de fotos" data-classe="grupo-ajuda">Cliente precisa de ajuda nas fotos</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <button id="btnCopiar" class="btn-copiar" onclick="copiarTexto()">
+        <span>Copiar Texto</span>
+    </button>
+</div>
+
+<script>
+    function atualizarInterface() {
+        const select = document.getElementById("fotos");
+        const opcaoSelecionada = select.options[select.selectedIndex];
+        const classeCor = opcaoSelecionada.getAttribute("data-classe");
+        
+        select.className = classeCor || "default";
+        
+        const btn = document.getElementById("btnCopiar");
+        btn.className = "btn-copiar";
+        btn.innerHTML = '<span>Copiar Texto</span>';
+    }
+
+    function copiarTexto() {
+        const select = document.getElementById("fotos");
+        const texto = select.value;
+        const btn = document.getElementById("btnCopiar");
+
+        if (!texto) {
+            btn.classList.add("erro");
+            btn.innerHTML = '<span>⚠️ Selecione uma opção!</span>';
+            setTimeout(() => {
+                btn.className = "btn-copiar";
+                btn.innerHTML = '<span>Copiar Texto</span>';
+            }, 2000);
+            return;
+        }
+
+        navigator.clipboard.writeText(texto).then(() => {
+            btn.classList.add("sucesso");
+            btn.innerHTML = '<span>✓ Copiado!</span>';
+            
+            setTimeout(() => {
+                btn.className = "btn-copiar";
+                btn.innerHTML = '<span>Copiar Texto</span>';
+            }, 2000);
+        }).catch(err => {
+            console.error("Erro ao copiar: ", err);
+        });
+    }
+</script>
+
+</body>
+</html>
